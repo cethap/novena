@@ -7,7 +7,8 @@
     { "t": 31, "spot": "pastores", "dist": 0.85, "azim": 0.05 },
     { "t": 40, "spot": "pesebre", "dist": 1.1 }, { "t": 43, "spot": "cuna", "dist": 1.15 },
     { "t": 69, "spot": "cuna", "dist": 0.95, "azim": 0.06 },
-    { "t": 71.5, "spot": "caminantes" }, { "t": 97, "spot": "caminantes", "dist": 0.9, "azim": 0.07 },
+    { "t": 71.5, "spot": "caminantes" }, { "t": 88, "spot": "caminantes", "dist": 0.92 },
+    { "t": 91, "spot": "pesebre", "dist": 1.2 }, { "t": 98, "spot": "pesebre", "dist": 1.05 },
     { "t": 100, "spot": "cuna", "dist": 1.2, "azim": -0.08 }, { "t": 124.5, "spot": "cuna" },
     { "t": 127, "spot": "pesebre" }, { "t": 142, "spot": "pesebre", "dist": 0.88, "azim": 0.05 },
     { "t": 150, "spot": "mapa" }, { "t": 155, "spot": "mapa", "dist": 0.97 }

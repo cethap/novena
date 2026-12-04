@@ -12,6 +12,7 @@ dentro de un `iframe`.
 | `retratos.html`, `retratos/` | Taller de láminas: los muñecos de cartón de la Virgen, San José, el Niño, los ángeles y los niños. |
 | `retratos/*.jpg` | Las láminas ya impresas que usa la aplicación en la edición de papel. |
 | `world/` | El pesebre de papel (Belén, Nazaret, el camino, los pastores), traído del proyecto del video. |
+| `player/fish.js` | Los peces de papel que nadan y saltan en el estanque del oasis («Los peces en el río»). |
 | `harness.js`, `lib/` | El kit de papercraft, sin modificar (ver `NOTICE.md`). |
 
 ## Reproductor

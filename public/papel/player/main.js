@@ -7,6 +7,7 @@ import { makeRoute } from './route.js';
 import { makeCamera } from './camera.js';
 import { makeKaraoke } from './karaoke.js';
 import { makeTransport } from './transport.js';
+import { makeFish } from './fish.js';
 import { makeStory } from '../world/story.js';
 import { makeActors } from '../world/actors.js';
 import { makeLife } from '../world/life.js';
@@ -28,6 +29,7 @@ const painted = () => new Promise((done) => { requestAnimationFrame(() => setTim
 /** Build the world and tie the story, the lens and the lyrics to the song's clock. */
 function stage(song) {
   const { H, K } = buildWorld({ capture }), transport = makeTransport(H, song, { capture }), route = makeRoute(song.route);
+  makeFish(H, K);                                // before the story: the shoal rises with its scene like every piece
   const step = { dt: 1 / 60 };
   H.onStep((_t, dt) => { step.dt = dt; });
   const story = makeStory(H, K, { film: true, clock: () => route.at(transport.time(), step.dt), actors: makeActors(H, K.cast) });

@@ -29,13 +29,19 @@ function caravan(riders) {
     h.king.position.y = h.pivot.children[0].userData.seat[1] + Math.abs(Math.sin(phase)) * 0.05 * moving;
   });
 }
-/** One walker from its home to a spot by the stable. o: { h, home: [x, z, yaw], off: [dx, dz], animal }. */
+/**
+ * One walker from its home to a spot by the stable. o: { h, home: [x, z, yaw], off: [dx, dz], file: [behind, aside],
+ * animal }. On the road the walkers go in file: each keeps its own place behind the first and a little to one side
+ * (in units of the world), so they never walk through one another.
+ */
 function walker(o) {
   const yawOf = (dx, dz) => (o.animal ? Math.atan2(dz, -dx) : Math.atan2(dx, dz)), u1 = 0.9;
   return (s, t) => {
-    const w = smooth((s - 0.62) / 0.26), a = smooth(w / 0.15), b = smooth((w - 0.8) / 0.2), u = 0.22 + w * (u1 - 0.22);
+    const w = smooth((s - 0.62) / 0.26), a = smooth(w / 0.15), b = smooth((w - 0.8) / 0.2);
+    const inFile = a * (1 - b), u = 0.22 + w * (u1 - 0.22) - (o.file[0] / MAIN_LEN) * inFile;
     const p = alongPath(PATHS.main, u), q = alongPath(PATHS.main, Math.min(1, u + 0.01));
-    const x = o.home[0] * (1 - a) + (p.x + o.off[0] * b) * a, z = o.home[1] * (1 - a) + (p.z + o.off[1] * b) * a;
+    const aside = (o.file[1] * inFile) / (Math.hypot(q.x - p.x, q.z - p.z) || 1), sx = -(q.z - p.z) * aside, sz = (q.x - p.x) * aside;
+    const x = o.home[0] * (1 - a) + (p.x + sx + o.off[0] * b) * a, z = o.home[1] * (1 - a) + (p.z + sz + o.off[1] * b) * a;
     const walkYaw = yawOf(q.x - p.x, q.z - p.z), endYaw = yawOf(MANGER[0] - x, MANGER[1] - z) * (o.animal ? 1 : 0.7);
     const moving = Math.sin(Math.PI * w) ** 0.4 || 0, phase = w * MAIN_LEN * 1.7 + o.home[0];
     o.h.group.position.x = x; o.h.group.position.z = z;
@@ -46,12 +52,15 @@ function walker(o) {
 }
 const armSwing = (model) => (k) => model.userData.arms.forEach((arm, i) => { arm.rotation.x = arm.userData.rest[0] + (i ? -k : k) * (arm.userData.rest[0] < -0.4 ? 0.2 : 1); });
 function walkers(cast) {
-  const of = (h, off, animal = false) => {
+  const of = (h, off, file, animal = false) => {
     const model = h.pivot.children[0];
-    return walker({ h, off, animal, y0: h.group.position.y, home: [h.group.position.x, h.group.position.z, h.group.rotation.y], swing: animal ? null : armSwing(model) });
+    return walker({ h, off, file, animal, y0: h.group.position.y, home: [h.group.position.x, h.group.position.z, h.group.rotation.y], swing: animal ? null : armSwing(model) });
   };
-  return [of(cast.shepherds[0], [1.5, 1.6]), of(cast.shepherds[1], [-1.2, 2.8]), of(cast.shepherds[2], [3.8, 2.7]), of(cast.kid, [5, 1]),
-    of(cast.hound, [0.4, 4.2], true), of(cast.sheep[4], [-2.8, 4.4], true), of(cast.sheep[5], [2.4, 4.9], true)];
+  // The file keeps the order the walkers stand in by the fire, so nobody crosses anybody on the way to the lane:
+  // the two sheep go first, the child drives them, then the shepherds one behind another, the hound at their side.
+  return [of(cast.shepherds[0], [1.5, 1.6], [6, 0.45]), of(cast.shepherds[1], [-1.2, 2.8], [8.8, -0.35]), of(cast.shepherds[2], [3.8, 2.7], [11.6, 0.4]),
+    of(cast.kid, [5, 1], [3.6, 0.2]), of(cast.hound, [0.4, 4.2], [6.8, -0.9], true), of(cast.sheep[4], [-2.8, 4.4], [0, 0.5], true),
+    of(cast.sheep[5], [2.4, 4.9], [1.7, -0.5], true)];
 }
 /** The angel's wings open on their hinges just after the scene has risen, then beat very slowly. */
 const wings = (list, [from, span] = [0.195, 0.045]) => (s, t) => list.forEach((w) => {

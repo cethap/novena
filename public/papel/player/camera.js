@@ -19,10 +19,11 @@ const SPOTS = {
   ciudad: { at: [0, 0, -1], dist: 98, pitch: 44, azim: 0, tall: { at: [6, 0, -2], dist: 150, pitch: 46 } },
   belen: { at: [-13, 0, 9.5], dist: 52, pitch: 47, azim: 0.07 },
   pastores: { at: [-29.5, 0, -30.5], dist: 50, pitch: 46, azim: -0.06 },
-  caminantes: { follow: (cast) => cast.shepherds[0].group, lift: 1, dist: 36, pitch: 46, azim: 0.03 },
+  // the middle of the file, from high enough to see the walkers over the roofs and the trees of the lane
+  caminantes: { follow: (cast) => cast.shepherds[0].group, lift: 1, dist: 34, pitch: 58, azim: 0.03 },
   reyes: { at: [58, 0, 12.5], dist: 51, pitch: 46, azim: 0.08 },
   caravana: { follow: (cast) => cast.caravan[1].group, lift: 1.4, dist: 36, pitch: 46, azim: 0.06 },
-  oasis: { at: [OASIS.x - 1.5, 0.3, OASIS.z + 0.5], dist: 29, pitch: 47, azim: 0.1 },
+  oasis: { at: [OASIS.x - 0.8, 0.3, OASIS.z + 0.4], dist: 24, pitch: 47, azim: 0.1 },
   pesebre: { at: [22.5, 0.5, -8], dist: 47, pitch: 45, azim: 0.02, tall: { dist: 61 } },
   cuna: { at: [MANGER[0], 1.3, MANGER[1]], dist: 25, pitch: 42, azim: -0.04, tall: { dist: 33 } },
   mapa: { at: [2, 0, -4], dist: 204, pitch: 52, azim: 0, tall: { at: [6, 0, -4], dist: 260, pitch: 55 } },
