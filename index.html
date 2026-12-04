@@ -8,11 +8,16 @@
   <meta name="description" content="Novena de Aguinaldos para rezar en familia: oraciones, consideraciones de cada día, gozos y villancicos con letra." />
   <meta name="theme-color" content="#b91c1c" />
   <title>Novena de Aguinaldos</title>
-  <!-- Google Fonts -->
+  <!-- The edition is known before the first paint, so its typefaces and paper are there from the start -->
+  <script>
+    document.documentElement.dataset.edicion = localStorage.getItem('novena_edicion') === 'dulce' ? 'dulce' : 'papel';
+  </script>
+  <!-- Google Fonts: Fraunces and Nunito for the paper edition, Merriweather and Lato for the candy edition.
+       The browser downloads only the ones the page uses. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Nunito:ital,wght@0,400..800;1,400..800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
     rel="stylesheet">
 </head>
 

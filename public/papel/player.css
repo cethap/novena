@@ -7,8 +7,8 @@
   --night: #33406e; --terracotta: #b9583a; --sung: #a8283a;
   --cut: inset 0 1px 0 rgba(255, 250, 236, 0.9), inset 0 0 0 1px rgba(94, 58, 32, 0.5);
   --cast: 0 1px 1px rgba(20, 28, 72, 0.5), 0 10px 24px rgba(20, 28, 72, 0.4);
-  --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
-  --sans: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Fraunces', Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: 'Nunito', 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
 }
 html, body { height: 100%; margin: 0; overflow: hidden; background: #56638a; }

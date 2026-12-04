@@ -70,7 +70,7 @@ export default function Sidebar({ isOpen, onClose }) {
             />
 
             <aside
-                className={`fixed md:sticky top-0 h-screen z-30 bg-green-900 text-white flex flex-col transition-all duration-300 border-r-4 border-yellow-500
+                className={`fixed md:sticky top-0 h-dvh z-30 bg-green-900 text-white flex flex-col transition-all duration-300 border-r-4 border-yellow-500
                     ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'} ${expanded ? 'w-64' : 'w-64 md:w-20'}`}
             >
                 <div className="p-4 border-b border-green-800 bg-green-950 flex items-center justify-between h-16 shrink-0">

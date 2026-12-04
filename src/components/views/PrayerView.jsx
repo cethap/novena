@@ -25,7 +25,7 @@ export default function PrayerView({ oracion, nextLink, nextText, borderColor = 
                     <Lamina nombre={imagen} className="mx-auto" />
                 </div>
 
-                <div className="p-6 md:p-8">
+                <div className="p-5 md:p-8">
                     <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 text-gray-800 dark:text-gray-100 serif">{titulo}</h2>
                     <div className="prayer-text md:text-justify dark:text-gray-300">
                         {bloques.map((bloque, i) => <Bloque key={i} bloque={bloque} onRezo={setRezo} />)}

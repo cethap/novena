@@ -7,8 +7,9 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                serif: ['Merriweather', 'serif'],
-                sans: ['Lato', 'sans-serif'],
+                // each edition sets its own pair of typefaces (see "Typefaces" in src/index.css)
+                serif: ['var(--font-display)', 'Merriweather', 'Georgia', 'serif'],
+                sans: ['var(--font-body)', 'Lato', 'system-ui', 'sans-serif'],
             },
             colors: {
                 'christmas-red': '#b91c1c',

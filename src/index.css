@@ -55,11 +55,41 @@
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Typography Legacy */
+/* --- Typefaces: each edition has its own pair (tailwind.config.js reads these) --- */
+:root {
+  --font-display: 'Merriweather';
+  --font-body: 'Lato';
+}
+
+/* Paper edition: a soft old-style face for titles and a rounded one for reading */
+html[data-edicion='papel'] {
+  --font-display: 'Fraunces';
+  --font-body: 'Nunito';
+}
+
 .prayer-text {
   line-height: 1.9;
   font-size: 1.3rem;
   color: #374151;
+}
+
+/* Paper edition: the reading text grows with the screen, so a phone fits more words per line */
+html[data-edicion='papel'] .prayer-text {
+  font-size: clamp(1.125rem, 1rem + 0.7vw, 1.3rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* justified lines (wide screens) may break long words instead of opening gaps */
+@media (min-width: 768px) {
+  html[data-edicion='papel'] .prayer-text {
+    hyphens: auto;
+  }
+}
+
+html[data-edicion='papel'] :is(h1, h2, h3) {
+  text-wrap: balance;
+  letter-spacing: -0.01em;
 }
 
 .sweet-filter {
@@ -71,23 +101,26 @@
   max-width: 100%;
 }
 
+.lamina-hoja,
 .lamina img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Paper edition: a cardboard scene in a cream mat, lying on the page with a cut-paper shadow */
+/* Paper edition: the scene is torn out of its sheet by hand (the torn outlines come from Lamina.jsx). The sheet
+   shows its white core around the print, and the shadow follows the tear because it is cast by the wrapper. */
 .lamina-papel {
-  padding: 6px;
-  background: #fbf6ea;
-  border-radius: 14px;
-  box-shadow: 0 1px 0 #e9dfc8, 0 10px 24px -10px rgba(40, 30, 60, 0.45);
+  filter: drop-shadow(0 1px 1px rgba(60, 40, 20, 0.35)) drop-shadow(0 9px 12px rgba(40, 30, 60, 0.28));
+}
+
+.lamina-papel .lamina-hoja {
+  background-color: #fdfaf2;
+  background-image: repeating-linear-gradient(97deg, rgba(150, 120, 80, 0.07) 0 1px, transparent 1px 4px);
 }
 
 .lamina-papel img {
   object-fit: cover;
-  border-radius: 9px;
 }
 
 /* Candy edition: the figure alone, as last year */
@@ -346,14 +379,20 @@ html[data-edicion='papel'] body.high-contrast {
 }
 
 .night-mode .lamina-papel {
-  background: #2b3040;
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  filter: drop-shadow(0 9px 12px rgba(0, 0, 0, 0.6));
 }
 
+.night-mode .lamina-papel .lamina-hoja {
+  background-color: #e6dcc6;
+}
+
+/* high contrast: the torn rim of the sheet is the yellow outline every other box has */
 .high-contrast .lamina-papel {
-  background: #000000;
-  border: 2px solid #ffff00;
-  box-shadow: none;
+  filter: none;
+}
+
+.high-contrast .lamina-papel .lamina-hoja {
+  background: #ffff00;
 }
 
 .night-mode .prayer-text {
