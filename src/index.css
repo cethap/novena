@@ -66,22 +66,74 @@
   filter: contrast(1.1) saturate(1.1);
 }
 
-/* Estilos de imagen (Legacy) */
-.card-image {
+/* --- Pictures of the novena (src/components/ui/Lamina.jsx) --- */
+.lamina {
+  max-width: 100%;
+}
+
+.lamina img {
+  display: block;
   width: 100%;
-  height: 350px;
+  height: 100%;
+}
+
+/* Paper edition: a cardboard scene in a cream mat, lying on the page with a cut-paper shadow */
+.lamina-papel {
+  padding: 6px;
+  background: #fbf6ea;
+  border-radius: 14px;
+  box-shadow: 0 1px 0 #e9dfc8, 0 10px 24px -10px rgba(40, 30, 60, 0.45);
+}
+
+.lamina-papel img {
   object-fit: cover;
-  object-position: top;
+  border-radius: 9px;
 }
 
-@media (min-width: 768px) {
-  .card-image {
-    width: 68%;
+/* Candy edition: the figure alone, as last year */
+.lamina-dulce img {
+  object-fit: contain;
+  filter: contrast(1.1) saturate(1.1);
+}
+
+/* Paper edition: the page itself is warm paper */
+html[data-edicion='papel'] body {
+  background-color: #fbf7ee;
+  background-image: radial-gradient(rgba(120, 90, 40, 0.05) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* --- Dialogs (src/components/ui/Modal.jsx) --- */
+dialog.modal {
+  max-height: 96vh;
+}
+
+dialog.modal[open] {
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* A prayer's name inside a rubric: a link that opens its text */
+.rezo-link {
+  cursor: pointer;
+}
+
+.rezo-link:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #eab308;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  dialog.modal[open] {
+    animation: none;
   }
-}
 
-.container-image {
-  border-bottom: 4px solid #ea580c;
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* --- LEGACY THEME PORTS (Exact Match) --- */
@@ -225,6 +277,8 @@ body.high-contrast {
 .high-contrast .bg-yellow-900\/20,
 .high-contrast .bg-white\/50,
 .high-contrast .bg-gray-800\/50,
+.high-contrast .bg-green-100,
+.high-contrast .bg-green-50,
 .high-contrast .bg-gray-50 {
   background-color: #000000 !important;
   border: 2px solid #ffff00 !important;
@@ -272,4 +326,36 @@ body.high-contrast {
 .high-contrast .active svg {
   color: #000000 !important;
   stroke: #000000 !important;
+}
+
+/* A chosen option (day, edition, theme) must stand out without colour */
+.high-contrast button[aria-pressed='true'],
+.high-contrast button[aria-pressed='true'] span {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+}
+
+.high-contrast button[aria-pressed='true'] svg {
+  stroke: #000000 !important;
+}
+
+/* --- The paper edition under the night and high-contrast themes --- */
+html[data-edicion='papel'] body.night-mode,
+html[data-edicion='papel'] body.high-contrast {
+  background-image: none;
+}
+
+.night-mode .lamina-papel {
+  background: #2b3040;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+}
+
+.high-contrast .lamina-papel {
+  background: #000000;
+  border: 2px solid #ffff00;
+  box-shadow: none;
+}
+
+.night-mode .prayer-text {
+  color: #f3f4f6;
 }
