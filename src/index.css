@@ -55,10 +55,13 @@
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* --- Typefaces: each edition has its own pair (tailwind.config.js reads these) --- */
+/* --- Typefaces and colours: each edition has its own (tailwind.config.js reads these) --- */
 :root {
   --font-display: 'Merriweather';
   --font-body: 'Lato';
+  --c-red: 185 28 28;
+  --c-green: 20 83 45;
+  --c-gold: 234 179 8;
 }
 
 /* Paper edition: a soft old-style face for titles and a rounded one for reading */
@@ -134,6 +137,93 @@ html[data-edicion='papel'] body {
   background-color: #fbf7ee;
   background-image: radial-gradient(rgba(120, 90, 40, 0.05) 1px, transparent 1px);
   background-size: 14px 14px;
+}
+
+/* --- Colours of the paper edition (normal theme): the palette of the cardboard scenes ---
+   A night-blue sky for the menu and the header, terracotta and pine for what was red and green, warm ink on cream
+   paper, and the soft shadow a sheet of card casts on the table. Night and high contrast keep their own colours. */
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) {
+  --c-red: 170 58 42;
+  --c-green: 44 82 62;
+  --c-gold: 226 166 48;
+  --sky: #272c57;
+  --sky-deep: #1c2045;
+  --sky-line: #3c437a;
+  --card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 1px rgba(92, 62, 30, 0.18), 0 12px 22px -14px rgba(70, 45, 20, 0.45);
+  color: #33271f;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) :is(aside, main > header) {
+  background-color: var(--sky);
+  border-color: rgb(var(--c-gold));
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .bg-green-950 {
+  background-color: var(--sky-deep);
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .border-green-800 {
+  border-color: var(--sky-line);
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .bg-green-900\/50 {
+  background-color: rgba(60, 67, 122, 0.5);
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .hover\:bg-green-800:hover {
+  background-color: var(--sky-line);
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .text-green-100 {
+  color: #ecebf8;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .text-green-300 {
+  color: #aeb4e4;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside :is(.text-yellow-400, .hover\:text-yellow-200) {
+  color: rgb(var(--c-gold));
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .bg-red-700 {
+  background-color: rgb(var(--c-red));
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) aside .border-yellow-400 {
+  border-color: rgb(var(--c-gold));
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) main > header {
+  border-bottom: 3px solid rgb(var(--c-gold));
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) main .bg-white {
+  background-color: #fffdf8;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) main .bg-gray-50 {
+  background-color: #f8f1e1;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) main :is(.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl) {
+  box-shadow: var(--card);
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) main :is(.border-gray-100, .border-gray-200, .border-red-100, .border-green-100) {
+  border-color: #ebdfc7;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) :is(main, dialog) :is(.text-gray-800, .text-gray-700, .prayer-text) {
+  color: #33271f;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) :is(main, dialog) .text-gray-600 {
+  color: #584638;
+}
+
+html[data-edicion='papel'] body:not(.night-mode):not(.high-contrast) :is(main, dialog) .text-gray-500 {
+  color: #75624f;
 }
 
 /* --- Dialogs (src/components/ui/Modal.jsx) --- */

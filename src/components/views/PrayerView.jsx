@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import confetti from 'canvas-confetti';
 import { ORACIONES } from '../../data/oraciones';
+import { starShower } from '../ui/celebrate';
 import Lamina from '../ui/Lamina';
 import Bloque from '../prayer/Bloque';
 import RezoModal from '../prayer/RezoModal';
@@ -15,7 +15,7 @@ export default function PrayerView({ oracion, nextLink, nextText, borderColor = 
     const [rezo, setRezo] = useState(null);
 
     useEffect(() => {
-        if (!prefersReducedMotion()) confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        if (!prefersReducedMotion()) starShower();
     }, []);
 
     return (

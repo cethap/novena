@@ -12,9 +12,10 @@ export default {
                 sans: ['var(--font-body)', 'Lato', 'system-ui', 'sans-serif'],
             },
             colors: {
-                'christmas-red': '#b91c1c',
-                'christmas-green': '#14532d',
-                'christmas-gold': '#eab308',
+                // each edition sets its own three (see "Colours" in src/index.css)
+                'christmas-red': 'rgb(var(--c-red) / <alpha-value>)',
+                'christmas-green': 'rgb(var(--c-green) / <alpha-value>)',
+                'christmas-gold': 'rgb(var(--c-gold) / <alpha-value>)',
             }
         },
     },
