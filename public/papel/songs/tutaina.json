@@ -1,0 +1,42 @@
+{
+  "title": "Tutaina",
+  "duration": 181.52,
+  "route": [[0, "n0.6"], [12, "n0.63"], [40, "n0.7"], [66, "n0.74"], [94, "n0.82"], [120, "n0.875"], [150, "n0.9"], [181, "n0.97"]],
+  "shots": [
+    { "t": 0, "spot": "pastores", "dist": 1.05 }, { "t": 11, "spot": "pastores", "dist": 0.92 },
+    { "t": 14, "spot": "caminantes" }, { "t": 26, "spot": "caminantes", "dist": 0.93, "azim": 0.06 },
+    { "t": 28.5, "spot": "pesebre" }, { "t": 39.5, "spot": "pesebre", "dist": 0.92 },
+    { "t": 42, "spot": "cuna", "dist": 1.25 }, { "t": 66, "spot": "cuna", "azim": 0.08 },
+    { "t": 69, "spot": "caravana" }, { "t": 93, "spot": "caravana", "dist": 0.92, "azim": -0.06 },
+    { "t": 97, "spot": "ciudad", "dist": 0.72 }, { "t": 119, "spot": "ciudad", "dist": 0.62, "azim": 0.04 },
+    { "t": 123, "spot": "pesebre", "azim": 0.06 }, { "t": 147, "spot": "pesebre", "dist": 0.88 },
+    { "t": 149.5, "spot": "cuna", "dist": 1.2, "azim": -0.08 }, { "t": 173, "spot": "cuna", "dist": 0.95 },
+    { "t": 178, "spot": "mapa" }, { "t": 181, "spot": "mapa", "dist": 0.97 }
+  ],
+  "lines": [
+    [13.1, 19.5, "Los pastores de Belén vienen a adorar al Niño;", [13.1, 13.5, 14.82, 15.15, 16.0, 17.26, 17.62, 18.72, 19.14]],
+    [19.9, 26.3, "la Virgen y San José lo reciben con cariño.", [19.9, 20.41, 21.63, 21.95, 22.44, 23.26, 23.67, 25.13, 25.71]],
+    [26.7, 33.0, "Los pastores de Belén vienen a adorar al Niño;", [26.7, 27.56, 29.06, 29.43, 30.36, 31.47, 31.69, 32.34, 32.56]],
+    [33.5, 39.9, "la Virgen y San José lo reciben con cariño.", [33.5, 34.41, 35.63, 35.95, 36.44, 37.26, 37.67, 39.13, 39.39]],
+    [40.5, 46.7, "Tutaina tuturumá, tutaina tuturumaina,", [40.5, 41.82, 43.32, 44.63]],
+    [47.3, 53.4, "tutaina tuturumá, turumá, tutaina tuturumaina.", [47.3, 48.39, 49.65, 50.58, 51.68]],
+    [53.9, 60.0, "Tutaina tuturumá, tutaina tuturumaina,", [53.9, 55.19, 56.67, 57.97]],
+    [60.6, 66.6, "tutaina tuturumá, turumá, tutaina tuturumaina.", [60.6, 61.68, 62.91, 63.83, 64.91]],
+    [67.0, 73.3, "Tres reyes vienen también con incienso, mirra y oro,", [67.0, 67.3, 68.05, 68.95, 70.01, 70.46, 72.0, 72.55, 72.85]],
+    [73.7, 80.1, "a ofrendar a Dios su bien como el más grande tesoro.", [73.7, 73.85, 74.45, 74.72, 75.26, 75.58, 76.16, 76.73, 77.03, 77.52, 78.48]],
+    [80.6, 86.9, "Tres reyes vienen también con incienso, mirra y oro,", [80.6, 80.82, 81.09, 82.04, 83.15, 83.62, 85.17, 85.95, 86.33]],
+    [87.3, 93.8, "a ofrendar a Dios su bien como el más grande tesoro.", [87.3, 87.53, 88.45, 88.72, 89.26, 89.58, 90.16, 90.73, 91.03, 91.52, 92.48]],
+    [94.3, 100.4, "Tutaina tuturumá, tutaina tuturumaina,", [94.3, 95.59, 97.07, 98.37]],
+    [101.0, 107.0, "tutaina tuturumá, turumá, tutaina tuturumaina.", [101.0, 102.08, 103.31, 104.23, 105.31]],
+    [107.6, 113.6, "Tutaina tuturumá, tutaina tuturumaina,", [107.6, 108.87, 110.33, 111.6]],
+    [114.3, 120.2, "tutaina tuturumá, turumá, tutaina tuturumaina.", [114.3, 115.36, 116.57, 117.48, 118.54]],
+    [121.2, 126.9, "Vamos todos a cantar con amor y alegría,", [121.2, 121.88, 122.76, 123.07, 124.0, 124.6, 125.39, 125.73]],
+    [127.4, 133.7, "porque acaba de llegar de los cielos el Mesías.", [127.4, 127.99, 128.82, 129.15, 130.14, 130.51, 130.97, 132.09, 132.46]],
+    [134.7, 140.4, "Vamos todos a cantar con amor y alegría,", [134.7, 135.02, 136.04, 136.41, 137.51, 138.07, 138.89, 139.13]],
+    [140.9, 147.3, "porque acaba de llegar de los cielos el Mesías.", [140.9, 141.99, 142.82, 143.15, 144.14, 144.51, 144.97, 146.09, 146.46]],
+    [147.8, 153.9, "Tutaina tuturumá, tutaina tuturumaina,", [147.8, 149.09, 150.57, 151.87]],
+    [154.5, 160.4, "tutaina tuturumá, turumá, tutaina tuturumaina.", [154.5, 155.56, 156.77, 157.68, 158.74]],
+    [161.1, 167.2, "Tutaina tuturumá, tutaina tuturumaina,", [161.1, 162.39, 163.87, 165.17]],
+    [167.7, 173.7, "tutaina tuturumá, turumá, tutaina tuturumaina.", [167.7, 168.78, 170.01, 170.93, 172.01]]
+  ]
+}

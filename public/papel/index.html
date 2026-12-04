@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villancico de papel</title>
+<meta name="description" content="Un villancico cantado en un pesebre de papel desplegable, con la letra tipo karaoke.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./player.css">
+<!-- the module graph is deep (main -> harness -> kit -> three): fetch its big files at once, not one after another -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
+<link rel="modulepreload" href="./harness.js">
+<link rel="modulepreload" href="./lib/paperkit-3d.js">
+<link rel="modulepreload" href="./lib/paperkit-2d.js">
+<!-- "papercraft/" is this folder: lib/ holds the papercraft kit, harness.js is the skill's 3D harness, unchanged -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+<!-- One song (?v=<id>, a file in songs/) sung in the paper Bethlehem: the audio's own time drives the story, the lens
+     and the karaoke strip. ?capture runs on the harness's fixed clock with no sound (stills and films); ?fps shows
+     the frame rate. -->
+<div id="stage" aria-hidden="true"></div>
+
+<header id="opening" class="card opening">
+  <p class="eyebrow">Villancico</p>
+  <h1 id="title">&nbsp;</h1>
+  <p class="cue" role="status">
+    <span class="loading"><span class="spinner" aria-hidden="true"></span>Armando el pesebre de papel…</span>
+    <button type="button" id="start" class="press">Cantar</button>
+  </p>
+  <p class="note">No encontramos la grabación: la letra avanza sin sonido.</p>
+</header>
+
+<section id="lyrics" class="card lyrics" aria-label="Letra">
+  <div class="sing">
+    <span id="star" class="star" aria-hidden="true"></span>
+    <span id="count-in" class="count-in" data-left="0" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p id="line-now" class="now"></p>
+  </div>
+  <p id="line-next" class="next"></p>
+</section>
+
+<footer class="card controls">
+  <button type="button" id="play" class="key" aria-label="Reproducir">
+    <svg class="to-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+    <svg class="to-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg>
+  </button>
+  <input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Avance de la canción">
+  <span id="time" class="time">0:00 / 0:00</span>
+  <button type="button" id="again" class="key" aria-label="Cantar otra vez">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.7 9h2.2A5 5 0 1 0 12 7v3L7.5 6 12 2z"/></svg>
+  </button>
+</footer>
+
+<p id="missing" class="card missing" role="alert">No encontramos ese villancico.</p>
+
+<script type="module" src="./player/main.js"></script>
+</body>
+</html>

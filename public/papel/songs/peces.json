@@ -1,0 +1,42 @@
+{
+  "title": "Los Peces en el Río",
+  "duration": 152.09,
+  "route": [[0, "n0.63"], [17, "n0.66"], [57, "n0.72"], [105, "n0.8"], [137, "n0.875"], [152, "n0.93"]],
+  "shots": [
+    { "t": 0, "spot": "pesebre", "dist": 1.3 }, { "t": 16, "spot": "pesebre" },
+    { "t": 18.5, "spot": "cuna", "dist": 1.2 }, { "t": 32, "spot": "cuna" },
+    { "t": 34.5, "spot": "oasis", "dist": 1.1 }, { "t": 52, "spot": "oasis", "dist": 0.9, "azim": 0.08 },
+    { "t": 57, "spot": "pesebre", "dist": 0.95, "azim": -0.06 }, { "t": 72, "spot": "pesebre", "dist": 0.9 },
+    { "t": 74.5, "spot": "oasis", "azim": -0.1 }, { "t": 90, "spot": "oasis", "dist": 0.88 },
+    { "t": 95, "spot": "ciudad", "dist": 0.7 }, { "t": 103, "spot": "ciudad", "dist": 0.64, "azim": 0.04 },
+    { "t": 106.5, "spot": "cuna", "dist": 1.15, "azim": 0.1 }, { "t": 120, "spot": "cuna", "dist": 0.95 },
+    { "t": 122.5, "spot": "oasis", "dist": 1.15 }, { "t": 141, "spot": "oasis", "dist": 0.9, "azim": 0.06 },
+    { "t": 148, "spot": "mapa" }, { "t": 152, "spot": "mapa", "dist": 0.97 }
+  ],
+  "lines": [
+    [17.5, 21.0, "La Virgen se está peinando", [17.5, 17.7, 18.32, 18.76, 19.65]],
+    [21.5, 25.0, "entre cortina y cortina;", [21.5, 22.12, 23.0, 23.96]],
+    [25.5, 29.0, "sus cabellos son de oro", [25.5, 25.8, 27.4, 28.0, 28.4]],
+    [29.5, 32.8, "y el peine de plata fina.", [29.5, 29.81, 30.13, 30.91, 31.29, 32.21]],
+    [33.0, 36.7, "Pero mira cómo beben los peces en el río,", [33.0, 33.45, 33.92, 34.39, 34.97, 35.32, 35.92, 36.14, 36.37]],
+    [36.8, 41.0, "pero mira cómo beben por ver a Dios nacido.", [36.8, 37.42, 37.84, 38.36, 39.12, 39.5, 39.88, 40.09, 40.5]],
+    [41.5, 44.4, "Beben y beben y vuelven a beber", [41.5, 41.89, 42.1, 42.64, 42.86, 43.65, 43.86]],
+    [44.5, 49.3, "los peces en el río por ver a Dios nacer.", [44.5, 45.4, 45.92, 46.14, 46.35, 46.68, 47.4, 47.69, 47.85, 48.18]],
+    [57.5, 61.0, "La Virgen está lavando", [57.5, 57.76, 58.53, 59.27]],
+    [61.5, 65.0, "y tendiendo en el romero,", [61.5, 61.83, 63.33, 63.67, 64.0]],
+    [65.5, 69.0, "los angelitos cantando", [65.5, 65.91, 67.12]],
+    [69.5, 72.4, "y el romero floreciendo.", [69.5, 69.73, 69.96, 70.64]],
+    [72.6, 76.7, "Pero mira cómo beben los peces en el río,", [72.6, 73.12, 73.64, 74.16, 74.81, 75.2, 75.88, 76.14, 76.4]],
+    [76.8, 81.0, "pero mira cómo beben por ver a Dios nacido.", [76.8, 77.32, 77.84, 78.36, 79.12, 79.4, 79.72, 79.93, 80.36]],
+    [81.5, 84.3, "Beben y beben y vuelven a beber", [81.5, 81.88, 82.04, 82.42, 82.67, 83.55, 83.76]],
+    [84.4, 89.4, "los peces en el río por ver a Dios nacer.", [84.4, 84.85, 85.56, 85.84, 86.12, 86.54, 86.97, 87.4, 87.67, 88.22]],
+    [105.5, 109.0, "La Virgen está lavando", [105.5, 105.73, 106.43, 107.12]],
+    [109.5, 113.0, "con un poquito de jabón;", [109.5, 110.05, 110.42, 111.71, 112.08]],
+    [113.6, 117.0, "se le picaron las manos,", [113.6, 113.96, 114.32, 115.57, 116.11]],
+    [117.5, 120.6, "manos de mi corazón.", [117.5, 118.16, 118.6, 119.05]],
+    [120.8, 124.6, "Pero mira cómo beben los peces en el río,", [120.8, 121.17, 121.53, 121.9, 122.36, 122.89, 123.86, 124.11, 124.31]],
+    [124.7, 129.0, "pero mira cómo beben por ver a Dios nacido.", [124.7, 125.26, 125.79, 126.32, 127.12, 127.4, 127.68, 127.9, 128.34]],
+    [129.5, 132.4, "Beben y beben y vuelven a beber", [129.5, 130.14, 130.43, 131.14, 131.3, 131.85, 132.01]],
+    [132.5, 137.3, "los peces en el río por ver a Dios nacer.", [132.5, 133.28, 133.88, 134.12, 134.36, 134.72, 135.08, 135.44, 135.64, 136.04]]
+  ]
+}

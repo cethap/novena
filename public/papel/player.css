@@ -1,0 +1,111 @@
+/* A villancico in the paper Bethlehem: the world is a fixed canvas behind a few paper UI cards.
+   Paper UI rules (papercraft paper-ui.md): ink, never black; cream, never white; every panel a card with a cut edge
+   (a lit lip inside, a thin dark-brown line), a contact shadow and a cast shadow in the world's navy; panels fold on a
+   hinge, they never fade. Serif for what is sung, a clean sans for the controls. */
+:root {
+  --ink: #2a1c2e; --ink-soft: #55435c; --cream: #f4ecdc; --cream-deep: #e7dabf; --gold: #8a5a1c; --gold-paper: #f0c44e;
+  --night: #33406e; --terracotta: #b9583a; --sung: #a8283a;
+  --cut: inset 0 1px 0 rgba(255, 250, 236, 0.9), inset 0 0 0 1px rgba(94, 58, 32, 0.5);
+  --cast: 0 1px 1px rgba(20, 28, 72, 0.5), 0 10px 24px rgba(20, 28, 72, 0.4);
+  --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+html, body { height: 100%; margin: 0; overflow: hidden; background: #56638a; }
+body { color: var(--ink); font: 15px/1.5 var(--sans); }
+canvas { position: fixed !important; display: block; pointer-events: none; }
+#stage { position: fixed; inset: 0; pointer-events: none; }
+/* stills and films are taken on the fixed clock: a hinge moving in real time would be caught half open */
+body.capture * { transition: none !important; animation: none !important; }
+body.capture :is(.opening, .controls) { display: none; }
+
+.card {
+  background: radial-gradient(120% 90% at 20% 0%, rgba(255, 252, 240, 0.7), transparent 60%), linear-gradient(170deg, var(--cream), var(--cream-deep));
+  border-radius: 3px; box-shadow: var(--cut), var(--cast);
+}
+.eyebrow { margin: 0 0 6px; font: 600 11px/1.2 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+h1 { margin: 0; font: 400 clamp(30px, 6vw, 54px)/1.08 var(--serif); color: var(--ink); }
+
+/* the opening card hangs from its top edge and folds up and away when the song begins */
+.opening {
+  position: fixed; z-index: 3; top: 7vh; left: 50%; width: min(460px, 84vw); box-sizing: border-box; padding: 22px 30px 20px; text-align: center;
+  transform-origin: 50% 0; transform: translateX(-50%) perspective(900px) rotateX(0deg); transition: transform 0.6s var(--spring), visibility 0s;
+}
+body.begun .opening { transform: translateX(-50%) perspective(900px) rotateX(-97deg); visibility: hidden; transition: transform 0.4s ease-in 0.5s, visibility 0s 0.9s; }
+.cue { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 16px 0 0; font: 600 12px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+.loading { display: flex; align-items: center; gap: 10px; }
+.spinner { width: 15px; height: 15px; border-radius: 50%; border: 3px solid rgba(94, 58, 32, 0.25); border-top-color: var(--terracotta); animation: turn 0.9s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+body.ready .loading { display: none; }
+/* "Cantar": only where the browser wants a gesture before sound */
+.press {
+  display: none; margin: 0; padding: 13px 34px; border: 0; border-radius: 2px; cursor: pointer; font: 600 14px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cream); background: var(--night); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 1px rgba(20, 28, 72, 0.5), 0 3px 6px rgba(20, 28, 72, 0.3);
+}
+body.ready.ask .press { display: inline-block; }
+.note { display: none; margin: 12px 0 0; font: 600 12px/1.4 var(--sans); color: #9a2f22; }
+body.silent .note { display: block; }
+:is(.press, .key, #seek):focus-visible { outline: 2px solid var(--gold-paper); outline-offset: 2px; }
+
+/* ---- the karaoke strip: it stands up from its bottom edge when there is a line to sing ---------------------------- */
+.lyrics {
+  position: fixed; z-index: 2; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom)); width: min(880px, 92vw); box-sizing: border-box;
+  padding: 26px 22px 14px; text-align: center; transform-origin: 50% 100%;
+  transform: translateX(-50%) perspective(900px) rotateX(96deg); visibility: hidden; transition: transform 0.3s ease-in, visibility 0s 0.3s;
+}
+.lyrics.open { transform: translateX(-50%) perspective(900px) rotateX(0deg); visibility: visible; transition: transform 0.6s var(--spring), visibility 0s; }
+body.capture .lyrics { bottom: 5vh; }
+.sing { position: relative; }
+.now { margin: 0; font: 400 clamp(21px, 4.2vw, 40px)/1.28 var(--serif); text-wrap: balance; }
+/* a word fills with colour from its left edge as it is sung (--fill: how much of it) */
+.word {
+  display: inline-block; margin: 0 0.13em; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, var(--sung) var(--fill, 0%), var(--ink) var(--fill, 0%));
+}
+.next { margin: 6px 0 0; min-height: 1.4em; font: italic 400 clamp(13px, 2.1vw, 19px)/1.4 var(--serif); color: var(--ink-soft); opacity: 0.85; }
+/* the star: a small gold card that hops from word to word */
+.star {
+  position: absolute; left: -11px; top: -22px; width: 22px; height: 22px; background: var(--gold-paper); visibility: hidden;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 1px 0 rgba(94, 58, 32, 0.8)); will-change: transform;
+}
+.star.on { visibility: visible; }
+/* three dots count a line in after a pause */
+.count-in { position: absolute; left: 50%; top: -17px; display: flex; gap: 7px; transform: translateX(-50%); }
+.count-in i { width: 9px; height: 9px; border-radius: 50%; background: var(--terracotta); box-shadow: 0 1px 0 rgba(94, 58, 32, 0.7); visibility: hidden; }
+.count-in[data-left='3'] i, .count-in[data-left='2'] i:nth-child(-n + 2), .count-in[data-left='1'] i:first-child { visibility: visible; }
+
+/* ---- the controls: a thin strip of card along the bottom ----------------------------------------------------------- */
+.controls {
+  position: fixed; z-index: 3; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(620px, 92vw); box-sizing: border-box;
+  display: flex; align-items: center; gap: 12px; padding: 8px 12px; transform: translateX(-50%);
+}
+body:not(.ready) .controls { visibility: hidden; }
+.key { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--night);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 1px rgba(20, 28, 72, 0.5), 0 3px 6px rgba(20, 28, 72, 0.3); }
+.key svg { width: 18px; height: 18px; fill: var(--cream); }
+body.playing .to-play, body:not(.playing) .to-pause { display: none; }
+.time { flex: none; font: 600 12px/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+/* the bar: a slot cut into the card, filled with terracotta paper as far as the song has gone */
+#seek { flex: 1; min-width: 0; height: 22px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+#seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; box-shadow: inset 0 1px 2px rgba(60, 40, 30, 0.45);
+  background: linear-gradient(90deg, var(--terracotta) var(--at, 0%), #d9cbb0 var(--at, 0%)); }
+#seek::-moz-range-track { height: 6px; border-radius: 3px; box-shadow: inset 0 1px 2px rgba(60, 40, 30, 0.45);
+  background: linear-gradient(90deg, var(--terracotta) var(--at, 0%), #d9cbb0 var(--at, 0%)); }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; background: var(--gold-paper);
+  box-shadow: inset 0 0 0 1px rgba(94, 58, 32, 0.6), 0 1px 2px rgba(20, 28, 72, 0.5); }
+#seek::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--gold-paper);
+  box-shadow: inset 0 0 0 1px rgba(94, 58, 32, 0.6), 0 1px 2px rgba(20, 28, 72, 0.5); }
+
+.missing { display: none; position: fixed; z-index: 4; top: 40vh; left: 50%; margin: 0; padding: 18px 24px; transform: translateX(-50%); font: 400 20px/1.3 var(--serif); }
+body.missing .missing { display: block; }
+body.missing :is(.opening, .controls, .lyrics) { display: none; }
+
+@media (max-height: 420px) {
+  .opening { top: 4vh; padding: 14px 24px; }
+  .lyrics { padding: 22px 16px 8px; bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .controls { padding: 5px 10px; bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lyrics, .opening { transition-duration: 0.01s !important; }
+}

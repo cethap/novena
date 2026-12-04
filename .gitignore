@@ -25,3 +25,6 @@ dist-ssr
 
 family-*.png
 *.cache
+
+# the villancico recordings belong to their authors: import them locally with scripts/importar-villancicos.mjs
+public/papel/audio/
