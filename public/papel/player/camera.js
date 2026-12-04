@@ -25,7 +25,8 @@ const SPOTS = {
   caravana: { follow: (cast) => cast.caravan[1].group, lift: 1.4, dist: 36, pitch: 46, azim: 0.06 },
   oasis: { at: [OASIS.x - 0.8, 0.3, OASIS.z + 0.4], dist: 24, pitch: 47, azim: 0.1 },
   pesebre: { at: [22.5, 0.5, -8], dist: 47, pitch: 45, azim: 0.02, tall: { dist: 61 } },
-  cuna: { at: [MANGER[0], 1.3, MANGER[1]], dist: 25, pitch: 42, azim: -0.04, tall: { dist: 33 } },
+  // close enough to read the Child's face
+  cuna: { at: [MANGER[0], 1.6, MANGER[1]], dist: 20.5, pitch: 42, azim: -0.04, tall: { dist: 27 } },
   mapa: { at: [2, 0, -4], dist: 204, pitch: 52, azim: 0, tall: { at: [6, 0, -4], dist: 260, pitch: 55 } },
 };
 

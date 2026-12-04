@@ -26,9 +26,10 @@ function family(K) {
   const [mx, mz] = MANGER;
   K.node(lying(K, 'ox', 500), { x: mx - 2.5, z: AT[1] - 1.1, yaw: Math.PI + 0.25, height: 2.2, scale: 1.15, scene: ID });
   K.node(lying(K, 'donkey', 520), { x: mx + 2.6, z: AT[1] - 1.2, yaw: -0.2, height: 2.2, scale: 1.15, scene: ID });
-  const m = K.node(mary(K, 540), { x: mx - 2.2, z: mz - 0.9, yaw: 0.34, height: 2.9, scale: 1.3, scene: ID });
-  const j = K.node(joseph(K, 560), { x: mx + 2.3, z: mz - 1.1, yaw: -0.3, height: 3.6, scale: 1.3, scene: ID });
-  const c = K.node(crib(K, 580), { x: mx, z: mz, yaw: 0.06, height: 2.2, scale: 1.2, scene: ID });
+  // either side of the crib, clear of it: the Child's head (on the crib's left) must not hide Mary
+  const m = K.node(mary(K, 540), { x: mx - 3.1, z: mz - 0.7, yaw: 0.34, height: 3.2, scale: 1.3, scene: ID });
+  const j = K.node(joseph(K, 560), { x: mx + 2.9, z: mz - 0.9, yaw: -0.3, height: 3.9, scale: 1.3, scene: ID });
+  const c = K.node(crib(K, 580), { x: mx, z: mz, yaw: 0.04, height: 2.6, scale: 1.35, scene: ID });
   return { mary: m, joseph: j, crib: c };
 }
 function yard(K, S) {

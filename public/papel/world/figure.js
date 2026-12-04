@@ -6,6 +6,11 @@ import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import * as F from './figure-parts.js';
 
 const T = 0.05, GAP = 0.03, PROFILE = -Math.PI / 2, Z = { hat: 0.16, face: 0.08, robe: 0 };
+const HEAD = 1.3;                               // the head's scale on the body: toy proportions, a face that reads from far
+export const FINE = { pxPerUnit: 128 };         // the cards a reader looks at (faces, hats, halos) print at twice the kit's resolution
+// The head's profile cards stand behind the face, and the lens looks down: at full height they would show over the
+// head as a thin spike, so they are a little lower (and the hat's is shallow).
+const LOW = 0.86;
 const ext = (p) => P2.bbox(p[0]);
 /** A profile card's z so its front edge stays a gap behind a front card at z0. */
 const behind = (p, z0) => z0 - T / 2 - GAP - ext(p).x1;
@@ -23,7 +28,7 @@ const POSES = {
 
 function addBody(K, g, s) {
   const front = F.robeFront(s), side = F.robeSide(s), sideZ = behind(side, Z.robe);
-  g.add(K.card(front, s.seed, { name: 'robe' }));
+  g.add(K.card(front, s.seed, { name: 'robe', pxPerUnit: 96 }));
   const sc = K.card(side, s.seed + 1, { name: 'robe side' }); sc.position.z = sideZ; sc.rotation.y = PROFILE; g.add(sc);
   const back = sideZ + ext(side).x0 - GAP - T / 2;
   if (s.cloak) { const c = K.card(F.cloak(s), s.seed + 2, { name: 'cloak' }); c.position.z = back; g.add(c); }
@@ -42,15 +47,18 @@ function addArms(K, g, s) {
 }
 function addHead(K, g, s) {
   const head = new K.H.THREE.Group(), y = s.robeH + 0.04; head.position.set(0, y, 0); g.add(head);
-  const f = K.card(F.face(s), s.seed + 20, { name: 'face' }); f.position.z = Z.face; head.add(f);
+  head.scale.setScalar(HEAD);
+  const f = K.card(F.face(s), s.seed + 20, { name: 'face', ...FINE }); f.position.z = Z.face; head.add(f);
   const side = F.headSide(s), sideZ = behind(side, Z.face);
   const hs = K.card(side, s.seed + 21, { name: 'head side' }); hs.position.z = sideZ; hs.rotation.y = PROFILE; head.add(hs);
+  hs.scale.y = LOW;
   if (s.hat) {
-    const h1 = K.card(F.hat(s), s.seed + 22, { name: 'hat' }); h1.position.set(0, -0.64, Z.hat); head.add(h1);
-    const sp = F.hat(s, 0.8), h2 = K.card(sp, s.seed + 23, { name: 'hat side' });
+    const h1 = K.card(F.hat(s), s.seed + 22, { name: 'hat', ...FINE }); h1.position.set(0, -0.64, Z.hat); head.add(h1);
+    const sp = F.hat(s, 0.55), h2 = K.card(sp, s.seed + 23, { name: 'hat side' });
     h2.position.set(T * 1.3, -0.64, behind(sp, Z.face) - 0.02); h2.rotation.y = PROFILE; head.add(h2);
+    h2.scale.y = LOW;
   }
-  if (s.halo) { const h = K.card(F.halo(s.halo), s.seed + 24, { name: 'halo' }); h.position.set(0, -0.3, -0.42); head.add(h); }   // slotted through the back of the head: it stays behind the face from any side
+  if (s.halo) { const h = K.card(F.halo(s.halo), s.seed + 24, { name: 'halo', ...FINE }); h.position.set(0, -0.3, -0.42); head.add(h); }   // slotted through the back of the head: it stays behind the face from any side
   return head;
 }
 
@@ -68,6 +76,6 @@ export function makeFigure(K, spec) {
     const c = K.card(p.piece, s.seed + 30 + i, { name: p.name || 'prop' });
     c.position.set(...p.at); (p.hand != null ? arms[p.hand] : g).add(c);
   });
-  g.userData = { arms, head, height: s.robeH + 1.1, spec: s };
+  g.userData = { arms, head, height: s.robeH + 1.1 * HEAD, spec: s };
   return g;
 }

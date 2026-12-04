@@ -3,8 +3,8 @@
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { C } from './palette.js';
 import { D, piece } from './kit.js';
-import { makeFigure } from './figure.js';
-import { halo } from './figure-parts.js';
+import { makeFigure, FINE } from './figure.js';
+import { halo, face } from './figure-parts.js';
 
 const crook = (h = 3.3) => piece((g, ink) => {
   g.fillStyle = ink(C.woodLight); D.rect(g, -0.06, 0, 0.12, h - 0.3, 0.05);
@@ -65,7 +65,7 @@ export function king(K, name, seed) {
   return makeFigure(K, { ...s, seed, pose: 'hold', robeH: 1.7, base: 1.5, feet: false, props: [inHands(GIFTS[s.gift](), s.gift)] });
 }
 export const mary = (K, seed) => makeFigure(K, { robe: C.maryBlue, trim: C.maryWhite, sash: C.maryWhite, hem: C.goldPale, collar: C.maryWhite, hat: 'veil', hatCol: C.maryBlue, hatTrim: C.maryWhite,
-  skin: C.skin, pose: 'pray', robeH: 1.6, base: 1.9, feet: false, halo: 0.6, seed });
+  skin: C.skin, eyes: 'happy', pose: 'pray', robeH: 1.6, base: 1.9, feet: false, halo: 0.6, seed });
 const JOSEPH = { robe: C.joseph, trim: C.cream, stripes: true, sash: C.josephBrown, cloak: C.josephBrown, cloakTrim: C.goldPale, hat: 'cap', hatCol: C.beard, hatTrim: C.josephBrown,
   skin: C.skin, beard: C.beard, halo: 0.6 };
 export const joseph = (K, seed) => makeFigure(K, { ...JOSEPH, pose: 'staff', seed, props: [{ piece: staff(), name: 'staff', at: [0.84, 0, 0.12] }] });
@@ -106,25 +106,35 @@ export function sleeper(K, seed) {
   return bed;
 }
 
-/** The crib: a wooden X-leg manger full of straw (a front card, a back card), the Child in swaddling, a soft halo. */
+/** A side of the crib: a board on X legs. The front has straw printed on it; the back has straw standing above it. */
+const cribSide = (tone, front) => piece((g, ink) => {
+  g.fillStyle = ink(C.woodDeep); D.poly(g, [[-1.0, 0], [-0.74, 0], [0.95, 0.9], [0.69, 0.9]]); D.poly(g, [[1.0, 0], [0.74, 0], [-0.95, 0.9], [-0.69, 0.9]]);
+  g.fillStyle = ink(P2.shade(C.wood, tone)); D.rect(g, -1.3, 0.62, 2.6, 0.64, 0.12);
+  g.fillStyle = ink(C.woodDeep, 'print'); D.rect(g, -1.2, 1.12, 2.4, 0.045);
+  g.fillStyle = front ? ink(C.straw, 'print') : ink(C.straw);
+  for (let i = 0; i < 12; i++) P2.fillLeaf(g, -1.1 + i * 0.2, front ? 0.68 : 1.2, front ? 0.42 : 0.62, 1.57 + ((i % 3) - 1) * 0.42, front ? 0.24 : 0.16);
+}, 3.0, 2.0, 'crib');
+/** The Child's swaddling: a cream bundle with three gold bands. */
+const swaddling = () => piece((g, ink) => {
+  g.fillStyle = ink(C.maryWhite); D.ell(g, 0, 0.4, 0.86, 0.37);
+  g.fillStyle = ink(C.gold, 'print');
+  for (const x of [-0.3, 0.1, 0.48]) { const h = 0.37 * Math.sqrt(1 - (x / 0.86) ** 2) - 0.03; D.poly(g, [[x - 0.05, 0.4 - h], [x + 0.03, 0.4 - h], [x + 0.09, 0.4 + h], [x + 0.01, 0.4 + h]]); }
+}, 1.8, 0.8, 'swaddling');
+/** The Child, leaning back on the straw so he faces the lens: a scalloped halo, the bundle, a sleeping face with a curl. */
+function child(K, seed) {
+  const g = new K.H.THREE.Group(), glow = K.card(halo(0.62), seed, { name: 'halo', ...FINE });
+  const body = K.card(swaddling(), seed + 1, { name: 'swaddling', ...FINE }), head = K.card(face({ skin: C.skin, asleep: true, curl: true }), seed + 2, { name: 'face', ...FINE });
+  glow.position.set(-0.72, -0.14, -0.1); glow.scale.setScalar(1.08);
+  body.position.set(0.42, 0, 0); head.position.set(-0.72, 0, 0.08); head.scale.setScalar(1.25);
+  g.add(glow, body, head); g.rotation.x = -0.4;
+  return g;
+}
+/** The crib: a wooden X-leg manger full of straw (a front card, a back card) and the Child on it. */
 export function crib(K, seed) {
-  const g = new K.H.THREE.Group();
-  const box = (tone) => piece((gg, ink) => {
-    gg.fillStyle = ink(C.woodDeep); gg.save(); D.poly(gg, [[-0.9, 0], [-0.66, 0], [0.9, 1.0], [0.66, 1.0]]); D.poly(gg, [[0.9, 0], [0.66, 0], [-0.9, 1.0], [-0.66, 1.0]]); gg.restore();
-    gg.fillStyle = ink(P2.shade(C.wood, tone)); D.poly(gg, [[-1.15, 1.25], [1.15, 1.25], [0.95, 0.55], [-0.95, 0.55]]);
-    gg.fillStyle = ink(C.woodDeep, 'print'); D.rect(gg, -1.05, 0.88, 2.1, 0.05);
-    gg.fillStyle = ink(C.straw); for (let i = 0; i < 9; i++) P2.fillLeaf(gg, -1.0 + i * 0.25, 1.2, 0.5, 1.0 + (i % 3) * 0.5, 0.14);
-  }, 2.6, 1.8, 'crib');
-  const child = piece((gg, ink) => {
-    gg.fillStyle = ink(C.maryWhite); D.ell(gg, 0.14, 0.3, 0.62, 0.28);
-    gg.fillStyle = ink(C.skin); D.ell(gg, -0.5, 0.4, 0.26, 0.25);
-    gg.fillStyle = ink(P2.shade(C.maryWhite, -0.16), 'print'); for (const x of [-0.1, 0.2, 0.5]) D.rect(gg, x, 0.1, 0.05, 0.4);
-    gg.fillStyle = ink(C.ink, 'print'); D.ell(gg, -0.58, 0.44, 0.03, 0.02); D.ell(gg, -0.44, 0.44, 0.03, 0.02);
-  }, 1.6, 0.8, 'child');
-  const back = K.card(box(-0.16), seed, { name: 'crib back' }); back.position.z = -0.5; g.add(back);
-  const glow = K.card(halo(0.5), seed + 1, { name: 'halo' }); glow.position.set(-0.5, 1.26, -0.2); g.add(glow);
-  const c = K.card(child, seed + 2, { name: 'child' }); c.position.set(0, 1.14, 0); c.rotation.x = -0.5; g.add(c);
-  g.add(K.card(box(0.06), seed + 3, { name: 'crib front' })).children.at(-1).position.z = 0.34;
-  g.userData.height = 2.2;
+  const g = new K.H.THREE.Group(), back = K.card(cribSide(-0.16, false), seed, { name: 'crib back' }), front = K.card(cribSide(0.06, true), seed + 3, { name: 'crib front', ...FINE });
+  const baby = child(K, seed + 4);
+  back.position.z = -0.5; front.position.z = 0.34; baby.position.set(0, 1.16, 0.04);
+  g.add(back, baby, front);
+  g.userData.height = 2.6;
   return g;
 }

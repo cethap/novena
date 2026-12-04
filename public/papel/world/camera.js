@@ -39,7 +39,7 @@ const ACT2 = [
   { s: 0.618, at: [22.5, 0.5, -8], dist: 48, pitch: 45, azim: 0.02, tall: { dist: 62 } },                      // the stable
   { s: 0.7, at: [22.5, 0.5, -8], dist: 46, pitch: 45, azim: 0.02, tall: { dist: 60 } },
   { s: 0.81, at: [MANGER[0], 1.3, MANGER[1]], dist: 25, pitch: 42, azim: -0.05, tall: { dist: 33 } },          // the crib
-  { s: 0.85, at: [MANGER[0], 1.3, MANGER[1]], dist: 24, pitch: 42, azim: -0.03, tall: { dist: 32 } },
+  { s: 0.85, at: [MANGER[0], 1.6, MANGER[1]], dist: 19.5, pitch: 42, azim: -0.03, tall: { dist: 26 } },        // closer: the Child
   { s: 0.955, at: [2, 0, -4], dist: 204, pitch: 52, azim: 0, tall: { at: [6, 0, -4], dist: 260, pitch: 55 } },   // the whole map
   { s: 1, at: [2, 0, -4], dist: 204, pitch: 52, azim: 0, tall: { at: [6, 0, -4], dist: 260, pitch: 55 } },
 ];
