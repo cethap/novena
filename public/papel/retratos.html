@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retratos de papel</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #23263c; overflow: hidden; }
+  canvas { position: fixed !important; display: block; }
+</style>
+<!-- "papercraft/" is this folder: lib/ holds the papercraft kit, harness.js is the skill's 3D harness, unchanged -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+<!-- The portrait studio: ?r=virgen | san-jose | nino | familia | gozos | villancicos | oracion. The app's paper
+     pictures are stills of this page; see README.md in this folder for how to print them again. -->
+<script type="module" src="./retratos/main.js"></script>
+</body>
+</html>
