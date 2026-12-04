@@ -1,0 +1,16 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "$code.matches(/^[0-9]{6}$/)",
+        ".write": "$code.matches(/^[0-9]{6}$/)",
+        "currentView": { ".validate": "newData.isString() && newData.val().length < 2000" },
+        "timestamp": { ".validate": "newData.isNumber()" },
+        "host": { ".validate": "newData.isString() && newData.val().length < 100" },
+        "status": { ".validate": "newData.isString() && newData.val().length < 100" }
+      }
+    }
+  }
+}
