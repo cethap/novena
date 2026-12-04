@@ -112,6 +112,10 @@ El proyecto está configurado para desplegarse fácilmente en Firebase Hosting.
 4.  **Invitados**: Al abrir el enlace o ingresar el código, se unirán a la sesión.
 5.  ¡Listo! Cualquier cambio que haga el anfitrión (cambiar de página, pasar un Gozo, cambiar el día) se reflejará instantáneamente en todos los dispositivos conectados.
 
+## 📄 Licencia
+
+El código se publica bajo la [licencia MIT](LICENSE). Las grabaciones de los villancicos no forman parte del repositorio ni de esta licencia: pertenecen a sus autores.
+
 ---
 
 **Créditos:**
