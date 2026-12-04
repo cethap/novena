@@ -13,6 +13,7 @@ dentro de un `iframe`.
 | `retratos/*.jpg` | Las láminas ya impresas que usa la aplicación en la edición de papel. |
 | `world/` | El pesebre de papel (Belén, Nazaret, el camino, los pastores), traído del proyecto del video. |
 | `player/fish.js` | Los peces de papel que nadan y saltan en el estanque del oasis («Los peces en el río»). |
+| `player/transport.js` | El reloj de la canción y sus controles. Dentro de la aplicación usa el audio que esta le presta (`window.__papelAudio`, ver `src/components/villancicos/songAudio.js`), ya activado por el toque que eligió el villancico, para empezar sin un segundo toque. |
 | `harness.js`, `lib/` | El kit de papercraft, sin modificar (ver `NOTICE.md`). |
 
 ## Reproductor

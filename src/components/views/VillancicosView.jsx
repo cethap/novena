@@ -5,14 +5,24 @@ import { useEdition } from '../../context/EditionContext';
 import Lamina from '../ui/Lamina';
 import VillancicoCard from '../villancicos/VillancicoCard';
 import VillancicoPlayer from '../villancicos/VillancicoPlayer';
+import { primeSong, releaseSong } from '../villancicos/songAudio';
 
 export default function VillancicosView() {
     const { villancicos: modo } = useEdition();
     const [playing, setPlaying] = useState(null);
 
+    // Always from a tap (a card, «Anterior», «Siguiente»): the tap is what lets the paper stage start the song by itself
+    const play = (villancico) => {
+        if (modo === 'papel') primeSong(villancico.id);
+        setPlaying(villancico);
+    };
     const step = (delta) => {
         const index = VILLANCICOS.indexOf(playing);
-        setPlaying(VILLANCICOS[(index + delta + VILLANCICOS.length) % VILLANCICOS.length]);
+        play(VILLANCICOS[(index + delta + VILLANCICOS.length) % VILLANCICOS.length]);
+    };
+    const close = () => {
+        releaseSong();
+        setPlaying(null);
     };
 
     return (
@@ -32,7 +42,7 @@ export default function VillancicosView() {
                     <VillancicoCard
                         key={villancico.id}
                         villancico={villancico}
-                        onPlay={setPlaying}
+                        onPlay={play}
                         playLabel={modo === 'papel' ? 'Cantar' : 'Ver video'}
                     />
                 ))}
@@ -42,7 +52,7 @@ export default function VillancicosView() {
                 <Link to="/" className="text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 underline">Volver al Inicio</Link>
             </div>
 
-            {playing && <VillancicoPlayer villancico={playing} modo={modo} onClose={() => setPlaying(null)} onStep={step} />}
+            {playing && <VillancicoPlayer villancico={playing} modo={modo} onClose={close} onStep={step} />}
         </div>
     );
 }

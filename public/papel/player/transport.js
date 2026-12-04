@@ -6,10 +6,17 @@ const JUMP = 5;                   // seconds an arrow key moves the song
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-function audioSource(url) {
-  const audio = new Audio();
-  Object.assign(audio, { preload: 'auto', src: url });
-  return { audio, time: () => audio.currentTime, playing: () => !audio.paused && !audio.ended, play: () => audio.play(),
+/**
+ * The audio element the app lends when it frames the stage: { id, audio, ready } on the parent window, woken by the tap
+ * that opened the song (src/components/villancicos/songAudio.js), so the song can start with no tap here. Null when
+ * the stage is on its own or the app holds another song.
+ */
+function lentAudio(id) {
+  try { const lent = parent !== window && parent.__papelAudio; return lent && lent.id === id ? lent : null; } catch { return null; }
+}
+function audioSource(url, lent) {
+  const audio = lent ? lent.audio : Object.assign(new Audio(), { preload: 'auto', src: url }), ready = lent ? lent.ready : Promise.resolve();
+  return { audio, time: () => audio.currentTime, playing: () => !audio.paused && !audio.ended, play: () => ready.then(() => audio.play()),
     pause: () => audio.pause(), seek: (t) => { audio.currentTime = t; }, tick() {} };
 }
 function silentSource(duration, from = 0) {
@@ -71,10 +78,13 @@ export function makeTransport(H, song, { capture = false } = {}) {
   if (capture) return filmTransport(H);
   const $ = (id) => document.getElementById(id);
   const ui = { play: $('play'), start: $('start'), again: $('again'), seek: $('seek'), time: $('time') };
-  const st = { src: audioSource(song.audio), dragging: false, ended: false };
+  const st = { src: audioSource(song.audio, lentAudio(song.id)), dragging: false, ended: false }, { audio } = st.src;
   ui.seek.max = String(song.duration);
   // no recording: the scene and the lyrics go on over a silent clock, and the page says so
-  st.src.audio.addEventListener('error', () => { st.src = silentSource(song.duration, 0); document.body.classList.add('silent'); });
+  const silent = () => { st.src = silentSource(song.duration, 0); document.body.classList.add('silent'); };
+  audio.addEventListener('error', silent);
+  if (audio.error) silent();                     // a lent element may have failed before the stage was built
+  addEventListener('pagehide', () => audio.removeEventListener('error', silent));
   const play = wire(ui, st, song);
   H.onStep(() => { st.src.tick(); refresh(ui, st, song); });
   return { time: () => st.src.time(), start: play };

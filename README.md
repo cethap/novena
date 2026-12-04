@@ -21,7 +21,7 @@ Una aplicación web moderna y colaborativa para rezar la tradicional Novena de A
     *   Villancicos
 *   **Rezos enlazados**: en «Se reza el Padrenuestro, el Avemaría y el Gloria», cada rezo abre su texto completo para quien no se lo sepa.
 *   **Dos ediciones**: la de **papel** (la de este año, por defecto), con un pesebre de cartón, y la de **dulce** (la del año pasado). Se cambia desde el inicio o desde el menú y el dispositivo recuerda la elección.
-*   **Villancicos con karaoke**: en la edición de papel cada villancico suena dentro de la aplicación, sobre un pesebre de cartón en vivo y con la letra resaltada palabra por palabra. La edición de dulce conserva los videos de YouTube.
+*   **Villancicos con karaoke**: en la edición de papel cada villancico suena dentro de la aplicación, sobre un pesebre de cartón en vivo y con la letra resaltada palabra por palabra. El villancico empieza solo al elegirlo y el reproductor se puede ampliar a pantalla completa. La edición de dulce conserva los videos de YouTube.
 *   **Instalable**: Optimizado como SPA (Single Page Application) para cargar instantáneamente.
 
 ## 🛠️ Tecnologías
