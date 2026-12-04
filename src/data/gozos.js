@@ -19,7 +19,7 @@ export const GOZOS = {
             significado: 'Jesé fue el padre del rey David. Aquí se reconoce a Jesús como el fruto prometido de ese linaje real (la «raíz»), cumpliendo las profecías. Se usan metáforas florales (nardo, lirio) para exaltar su belleza espiritual y su pureza.',
         },
         {
-            texto: '¡Llave de David que abre al desterrado las cerradas puertas del regio palacio! ¡Sácanos, oh Niño, con tu blanca mano, de la cárcel triste que labró el pecado!',
+            texto: '¡Llave de David que abre al desterrado las cerradas puertas de regio palacio! ¡Sácanos, oh Niño, con tu blanca mano, de la cárcel triste que labró el pecado!',
             significado: 'Jesús es la «Llave» que tiene la autoridad para reabrir las puertas del cielo (el «regio palacio») que el pecado de la humanidad había cerrado. Es un clamor por la libertad espiritual y el perdón.',
         },
         {

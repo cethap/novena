@@ -7,14 +7,22 @@ import SnowEffect from './SnowEffect';
 import { useNovena } from '../../context/NovenaContext';
 import { FAMILIA_POR_DEFECTO } from '../../data/ediciones';
 
+const LABELS = { copied: '¡Enlace copiado!', failed: 'Comparte el código' };
+
 /** The invitation button of group mode: copies the room's link and says so for a moment. */
 function InviteButton({ roomCode }) {
-    const [copied, setCopied] = useState(false);
+    const [notice, setNotice] = useState(null);   // 'copied' | 'failed' for a moment after a tap
+    const copied = notice === 'copied';
 
     const copyLink = async () => {
-        await navigator.clipboard.writeText(`${window.location.origin}/lobby?code=${roomCode}`);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
+        try {
+            // the clipboard only exists on a secure page (https or localhost)
+            await navigator.clipboard.writeText(`${window.location.origin}/lobby?code=${roomCode}`);
+            setNotice('copied');
+        } catch {
+            setNotice('failed');
+        }
+        setTimeout(() => setNotice(null), 2500);
     };
 
     return (
@@ -24,7 +32,7 @@ function InviteButton({ roomCode }) {
             className="text-xs bg-white text-christmas-green hover:bg-green-100 px-3 py-1 rounded-full transition-colors font-bold flex items-center gap-1"
         >
             {copied ? <Check className="w-3 h-3" aria-hidden="true" /> : <Share2 className="w-3 h-3" aria-hidden="true" />}
-            <span aria-live="polite">{copied ? '¡Enlace copiado!' : 'Invitar'}</span>
+            <span aria-live="polite">{LABELS[notice] || 'Invitar'}</span>
         </button>
     );
 }

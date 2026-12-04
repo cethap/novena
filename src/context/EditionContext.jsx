@@ -6,7 +6,7 @@ const EditionContext = createContext(null);
 
 function readSavedEdition() {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return EDICIONES[saved] ? saved : EDICION_POR_DEFECTO;
+    return saved && Object.hasOwn(EDICIONES, saved) ? saved : EDICION_POR_DEFECTO;
 }
 
 /** Which edition of the novena is shown ("papel" by default, "dulce" on request); the choice is remembered. */

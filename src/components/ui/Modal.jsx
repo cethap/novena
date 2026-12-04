@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
 /**
@@ -7,13 +7,17 @@ import { X } from 'lucide-react';
  */
 export default function Modal({ titulo, onClose, children, className = 'max-w-lg', closeClassName = '' }) {
     const ref = useRef(null);
+    const [trigger] = useState(() => document.activeElement);   // what opened the dialog gets the focus back
 
     useEffect(() => {
         const dialog = ref.current;
         if (!dialog.open) dialog.showModal();
         document.body.style.overflow = 'hidden';
-        return () => { document.body.style.overflow = ''; };
-    }, []);
+        return () => {
+            document.body.style.overflow = '';
+            if (trigger?.isConnected) trigger.focus();
+        };
+    }, [trigger]);
 
     const closeOnBackdrop = (event) => {
         if (event.target === ref.current) onClose();

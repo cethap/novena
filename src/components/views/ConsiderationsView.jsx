@@ -11,6 +11,13 @@ function todayIndex(now = new Date()) {
 }
 const validIndex = (value) => (Number.isInteger(value) && value >= 0 && value < DIAS.length ? value : null);
 
+/** The day to show after the host's day or the link's day changed: the host's wins, and a guest ignores the link. */
+function followedDay(at, hostDay, linkDay) {
+    if (hostDay !== null && hostDay !== at.host) return hostDay;
+    if (linkDay !== null && linkDay !== at.link && hostDay === null) return linkDay;
+    return at.day;
+}
+
 function DayButton({ dia, selected, today, onSelect }) {
     return (
         <button
@@ -55,18 +62,18 @@ export default function ConsiderationsView() {
     const [searchParams, setSearchParams] = useSearchParams();
     const today = todayIndex();
 
-    // In a group, a guest jumps to the host's day each time the host changes it, and may browse freely in between.
+    // The day shown starts as today's (or the first) and then follows two outside sources each time they change:
+    // the host's day, for a guest of a group, and the day in the link (?day=). It is kept here because the group
+    // context rewrites the link's parameters and drops `day`.
     const isGuest = mode === 'group' && role === 'guest';
-    const [followed, setFollowed] = useState({ day: null, host: null });
     const hostDay = isGuest ? validIndex(syncedState?.viewData?.dayIndex) : null;
-    if (hostDay !== null && hostDay !== followed.host) setFollowed({ day: hostDay, host: hostDay });
-
-    // the day shown: a guest's followed or picked day, else the one in the link (?day=), else today's, else the first
     const linkDay = validIndex(Number(searchParams.get('day')) - 1);
-    const current = (isGuest ? followed.day : null) ?? linkDay ?? today ?? 0;
+    const [at, setAt] = useState({ day: today ?? 0, host: null, link: null });
+    if (hostDay !== at.host || linkDay !== at.link) setAt({ day: followedDay(at, hostDay, linkDay), host: hostDay, link: linkDay });
+    const current = at.day;
 
     const selectDay = (index) => {
-        if (isGuest) setFollowed({ ...followed, day: index });
+        setAt({ ...at, day: index });
         setSearchParams((previous) => {
             const next = new URLSearchParams(previous);
             next.set('day', String(index + 1));
