@@ -1,150 +1,97 @@
-
-import { useState, useEffect } from 'react';
-import { DATA } from '../../data/content';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
-
+import { DIAS } from '../../data/consideraciones';
 import { useNovena } from '../../context/NovenaContext';
 
+/** The novena runs from 16 to 24 December: today's day of it (0-8), or null on any other date. */
+function todayIndex(now = new Date()) {
+    const day = now.getDate();
+    return now.getMonth() === 11 && day >= 16 && day <= 24 ? day - 16 : null;
+}
+const validIndex = (value) => (Number.isInteger(value) && value >= 0 && value < DIAS.length ? value : null);
+
+function DayButton({ dia, selected, today, onSelect }) {
+    return (
+        <button
+            type="button"
+            onClick={onSelect}
+            aria-pressed={selected}
+            className={`relative p-3 rounded-xl shadow-sm border transition-all text-left
+                ${selected
+                    ? 'bg-christmas-green text-white border-christmas-green shadow-lg'
+                    : 'bg-white dark:bg-gray-800 text-green-700 dark:text-green-400 border-green-100 dark:border-gray-700 hover:bg-green-50 dark:hover:bg-gray-700'}`}
+        >
+            {today && <span className="absolute -top-2 right-2 bg-christmas-gold text-yellow-900 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Hoy</span>}
+            <span className="block font-bold text-lg leading-tight">Día {dia.dia}</span>
+            <span className={`block text-xs font-semibold ${selected ? 'text-green-100' : 'text-green-600 dark:text-green-500'}`}>{dia.fecha}</span>
+            <span className={`hidden sm:block text-sm font-serif truncate mt-1 ${selected ? 'text-green-200' : 'text-gray-500 dark:text-gray-400'}`}>{dia.subtitulo}</span>
+        </button>
+    );
+}
+
+function DayContent({ dia }) {
+    return (
+        <article id="day-content" className="scroll-mt-24 bg-white dark:bg-gray-800 p-6 md:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 min-h-[300px] transition-colors">
+            <div key={dia.dia} className="fade-in">
+                <div className="flex items-center justify-between gap-4 border-b border-gray-100 dark:border-gray-700 pb-4 mb-4">
+                    <div>
+                        <p className="text-xs font-bold tracking-wider text-green-600 dark:text-green-400 uppercase">Consideración · {dia.fecha}</p>
+                        <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 serif">{dia.titulo}</h3>
+                    </div>
+                    <span className="text-5xl text-christmas-gold opacity-60 font-serif font-bold" aria-hidden="true">{dia.dia}</span>
+                </div>
+                <h4 className="text-lg font-semibold text-gray-600 dark:text-gray-300 mb-4">{dia.subtitulo}</h4>
+                <div className="prayer-text md:text-justify text-gray-700 dark:text-gray-300">
+                    {dia.parrafos.map((parrafo, i) => <p key={i} className="mb-4">{parrafo}</p>)}
+                </div>
+            </div>
+        </article>
+    );
+}
+
 export default function ConsiderationsView() {
-    const { mode, role, updateViewData, syncedState } = useNovena(); // Get context
-
-    // Initialize day based on current date
-    const [currentDay, setCurrentDay] = useState(() => {
-        const today = new Date();
-        const month = today.getMonth(); // 0-indexed (11 is December)
-        const date = today.getDate();
-
-        // Check if it's December (month === 11) and between 16th and 24th
-        if (month === 11 && date >= 16 && date <= 24) {
-            return date - 16; // Dec 16 is index 0
-        }
-
-        return 0; // Default to Day 1
-    });
-
+    const { mode, role, updateViewData, syncedState } = useNovena();
     const [searchParams, setSearchParams] = useSearchParams();
+    const today = todayIndex();
 
-    // Guest Sync Logic (Priority over URL params in group mode)
-    useEffect(() => {
-        if (mode === 'group' && role === 'guest' && syncedState?.viewData?.dayIndex !== undefined) {
-            setCurrentIndexSafe(syncedState.viewData.dayIndex);
-        }
-    }, [mode, role, syncedState]);
+    // In a group, a guest jumps to the host's day each time the host changes it, and may browse freely in between.
+    const isGuest = mode === 'group' && role === 'guest';
+    const [followed, setFollowed] = useState({ day: null, host: null });
+    const hostDay = isGuest ? validIndex(syncedState?.viewData?.dayIndex) : null;
+    if (hostDay !== null && hostDay !== followed.host) setFollowed({ day: hostDay, host: hostDay });
 
-    // Helper to update state and scroll
-    const setCurrentIndexSafe = (index) => {
-        if (index >= 0 && index < DATA.dias.length) {
-            setCurrentDay(index);
-            // Optional: Update URL to match (keeps history clean)
-            // setSearchParams({ day: index + 1 }); 
-            // Better to let the URL sync mechanism handle the URL update to avoid conflicts,
-            // but updating local state ensures immediate UI response.
-        }
-    };
+    // the day shown: a guest's followed or picked day, else the one in the link (?day=), else today's, else the first
+    const linkDay = validIndex(Number(searchParams.get('day')) - 1);
+    const current = (isGuest ? followed.day : null) ?? linkDay ?? today ?? 0;
 
-    useEffect(() => {
-        // Only listen to URL params if NOT in group mode guest (to avoid conflict or double render)
-        // OR if viewData is missing.
-        if (mode === 'group' && role === 'guest' && syncedState?.viewData?.dayIndex !== undefined) return;
-
-        const dayParam = searchParams.get('day');
-        if (dayParam) {
-            const index = parseInt(dayParam, 10) - 1;
-            if (index >= 0 && index < DATA.dias.length) {
-                setCurrentDay(index);
-            }
-        }
-    }, [searchParams, mode, role, syncedState]);
-
-    const handleDaySelect = (index) => {
-        setCurrentDay(index);
-        setSearchParams({ day: index + 1 });
-
-        // Host Sync Logic
-        if (mode === 'group' && role === 'host') {
-            updateViewData({ dayIndex: index });
-        }
-
-        // Scroll to content
+    const selectDay = (index) => {
+        if (isGuest) setFollowed({ ...followed, day: index });
+        setSearchParams((previous) => {
+            const next = new URLSearchParams(previous);
+            next.set('day', String(index + 1));
+            return next;
+        });
+        if (mode === 'group' && role === 'host') updateViewData({ dayIndex: index });
         document.getElementById('day-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-
-    // Derived state for easy access
-    const dayData = DATA.dias[currentDay];
-    const isFirstDay = currentDay === 0;
-    const isLastDay = currentDay === DATA.dias.length - 1;
-
-    const formatText = (raw) => {
-        if (!raw) return null;
-
-        // Legacy formatting logic:
-        // 1. Replace newlines that follow punctuation [.?!] with a temporary placeholder (Real Paragraphs)
-        let formatted = raw.replace(/([.?!])\s*\n/g, '$1###PARAGRAPH###');
-
-        // 2. Replace remaining newlines (hard wraps within sentences) with spaces
-        formatted = formatted.replace(/\n/g, ' ');
-
-        // 3. Split by the placeholder to get actual paragraphs
-        const paragraphs = formatted.split('###PARAGRAPH###');
-
-        return paragraphs.map((p, i) => (
-            <p key={i} className="mb-4">{p.trim()}</p>
-        ));
     };
 
     return (
         <div className="fade-in">
-            <h2 className="text-2xl font-bold text-center mb-6 text-christmas-green dark:text-green-400 serif">Consideraciones Diarias</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 text-christmas-green dark:text-green-400 serif">Consideraciones Diarias</h2>
 
-            {/* Day Selector */}
-            <div className="flex flex-wrap justify-center gap-2 mb-8">
-                {DATA.dias.map((d, index) => (
-                    <button
-                        key={index}
-                        onClick={() => handleDaySelect(index)}
-                        className={`
-                            p-4 rounded-xl shadow-sm border transition-all text-left group w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.33%-0.5rem)]
-                            ${currentDay === index
-                                ? 'bg-christmas-green text-white border-christmas-green shadow-lg'
-                                : 'bg-white dark:bg-gray-800 text-green-700 dark:text-green-400 border-green-100 dark:border-gray-700 hover:bg-green-50 dark:hover:bg-gray-700'}
-                        `}
-                    >
-                        <div className="flex items-center justify-between">
-                            <span className={`font-bold text-lg ${currentDay === index ? 'text-white' : ''}`}>Día {d.dia}</span>
-                            <ChevronDown className={`w-5 h-5 transition-opacity ${currentDay === index ? 'text-white' : 'opacity-0 group-hover:opacity-100'}`} />
-                        </div>
-                        <div className={`text-sm font-serif line-clamp-1 mt-1 ${currentDay === index ? 'text-green-200' : 'text-gray-500 dark:text-gray-400 group-hover:text-green-700'}`}>
-                            {d.subtitulo}
-                        </div>
-                        <div className={`text-xs font-semibold mt-1 ${currentDay === index ? 'text-white' : 'text-green-600 dark:text-green-500'}`}>
-                            {d.fecha}
-                        </div>
-                    </button>
+            <div className="grid grid-cols-3 gap-2 md:gap-3 mb-8" role="group" aria-label="Día de la novena">
+                {DIAS.map((dia, index) => (
+                    <DayButton key={dia.dia} dia={dia} selected={current === index} today={today === index} onSelect={() => selectDay(index)} />
                 ))}
             </div>
 
-            {/* Content Display */}
-            <div id="day-content" className="scroll-mt-24 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 relative min-h-[300px] transition-colors">
-                <div className="fade-in w-full">
-                    <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 pb-4 mb-4">
-                        <div>
-                            <span className="text-xs font-bold tracking-wider text-green-600 dark:text-green-400 uppercase">Consideración - {dayData.fecha}</span>
-                            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 serif">{dayData.titulo}</h3>
-                        </div>
-                        <span className="text-4xl text-christmas-gold opacity-50 font-serif font-bold w-[30px] text-right">{currentDay + 1}</span>
-                    </div>
-                    <h4 className="text-lg font-semibold text-gray-600 dark:text-gray-300 mb-4">{dayData.subtitulo}</h4>
-                    <div className="prayer-text text-justify text-gray-700 dark:text-gray-300 leading-relaxed">
-                        {formatText(dayData.texto)}
-                    </div>
-                </div>
-            </div>
+            <DayContent dia={DIAS[current]} />
 
-            <div className="mt-8 text-center pb-8">
-                <Link to="/virgen" className="inline-flex items-center text-christmas-red hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-semibold">
-                    Siguiente: Oración a la Virgen
-                    <ArrowRight className="w-4 h-4 ml-1" />
+            <div className="mt-8 flex justify-center pb-8">
+                <Link to="/virgen" className="group flex items-center bg-christmas-green hover:bg-green-900 text-white px-6 py-3 rounded-full font-semibold transition shadow-md">
+                    Ir a la Oración a la Virgen
+                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
             </div>
         </div>

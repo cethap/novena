@@ -19,6 +19,9 @@ Una aplicación web moderna y colaborativa para rezar la tradicional Novena de A
     *   Gozos (Carrusel interactivo con explicación)
     *   Oración al Niño Jesús
     *   Villancicos
+*   **Rezos enlazados**: en «Se reza el Padrenuestro, el Avemaría y el Gloria», cada rezo abre su texto completo para quien no se lo sepa.
+*   **Dos ediciones**: la de **papel** (la de este año, por defecto), con un pesebre de cartón, y la de **dulce** (la del año pasado). Se cambia desde el inicio o desde el menú y el dispositivo recuerda la elección.
+*   **Villancicos con karaoke**: en la edición de papel cada villancico suena dentro de la aplicación, sobre un pesebre de cartón en vivo y con la letra resaltada palabra por palabra. La edición de dulce conserva los videos de YouTube.
 *   **Instalable**: Optimizado como SPA (Single Page Application) para cargar instantáneamente.
 
 ## 🛠️ Tecnologías
@@ -27,7 +30,7 @@ Este proyecto moderniza una aplicación legacy utilizando un stack actual:
 
 -   **Frontend**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
 -   **Estilos**: [Tailwind CSS](https://tailwindcss.com/)
--   **Enrutamiento**: [React Router v6](https://reactrouter.com/)
+-   **Enrutamiento**: [React Router v7](https://reactrouter.com/)
 -   **Backend / Sincronización**: [Firebase Realtime Database](https://firebase.google.com/)
 -   **Hosting**: Firebase Hosting
 -   **Iconos**: [Lucide React](https://lucide.dev/)
@@ -57,6 +60,31 @@ Este proyecto moderniza una aplicación legacy utilizando un stack actual:
     ```
     Los archivos optimizados se generarán en la carpeta `dist`.
 
+5.  **Revisar el código**:
+    ```bash
+    npm run lint
+    ```
+
+## 🎶 Villancicos de papel
+
+El reproductor y las láminas de cartón viven en `public/papel/` (ver [su README](public/papel/README.md)).
+
+Las grabaciones de los villancicos **no están en el repositorio**, porque pertenecen a sus autores. Antes de construir o desplegar hay que importarlas desde una carpeta local; sin ellas, los villancicos de la edición de papel se muestran en silencio:
+
+```bash
+node scripts/importar-villancicos.mjs <carpeta con las grabaciones>
+```
+
+## 🗂️ Dónde está cada cosa
+
+| Ruta | Contenido |
+| --- | --- |
+| `src/data/oraciones.js`, `rezos.js` | Oraciones y los rezos que se enlazan desde ellas |
+| `src/data/consideraciones.js`, `gozos.js`, `villancicos.js` | Consideraciones de cada día, gozos y letras |
+| `src/data/ediciones.js` | Las ediciones de papel y de dulce, con sus imágenes |
+| `src/components/views/` | Una vista por cada parte de la novena |
+| `public/papel/` | Pesebre de cartón, reproductor de karaoke y taller de láminas |
+
 ## ☁️ Despliegue en Firebase
 
 El proyecto está configurado para desplegarse fácilmente en Firebase Hosting.
@@ -69,6 +97,7 @@ El proyecto está configurado para desplegarse fácilmente en Firebase Hosting.
 
 2.  Desplegar:
     ```bash
+    node scripts/importar-villancicos.mjs <carpeta con las grabaciones>
     npm run build
     firebase deploy
     ```
@@ -86,4 +115,6 @@ El proyecto está configurado para desplegarse fácilmente en Firebase Hosting.
 ---
 
 **Créditos:**
-Hecho con amor por la familia **Tapasco Zuñiga**.
+Hecho con amor por la familia **Tapasco Zúñiga**.
+
+El pesebre de cartón usa el kit papercraft de xikhar (licencia MIT); ver [`public/papel/NOTICE.md`](public/papel/NOTICE.md).

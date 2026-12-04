@@ -5,15 +5,8 @@ import confetti from 'canvas-confetti';
 export default function SnowEffect() {
     useEffect(() => {
         let animationFrameId;
-        const duration = Date.now() + 1000 * 60 * 60; // Just a safeguard, loop logic handles it
-
-        // Skew to simulate wind
-        let skew = 1;
 
         const frame = () => {
-            // 60FPS roughly
-            const timeLeft = duration - Date.now();
-
             // Randomly generate snow
             if (Math.random() > 0.85) { // Control density: higher threshold = less snow
                 confetti({

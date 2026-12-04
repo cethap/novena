@@ -4,14 +4,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-    const [theme, setTheme] = useState('normal');
-
-    useEffect(() => {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            setTheme(savedTheme);
-        }
-    }, []);
+    const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'normal');
 
     useEffect(() => {
         document.documentElement.classList.remove('dark', 'night-mode', 'high-contrast');

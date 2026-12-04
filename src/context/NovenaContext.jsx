@@ -50,8 +50,6 @@ export function NovenaProvider({ children }) {
     const [customImage, setCustomImage] = useState(() => getInitialState('image', ''));
 
     const [syncedState, setSyncedState] = useState(null);
-    const [isSyncing, setIsSyncing] = useState(false); // To prevent loop when navigating
-
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -104,13 +102,11 @@ export function NovenaProvider({ children }) {
     // Persistence & Sync Effect
     useEffect(() => {
         const params = {};
-        let hasChanges = false;
 
         // Sync Room
         if (roomCode) {
             localStorage.setItem('novena_roomCode', roomCode);
             params.room = roomCode;
-            hasChanges = true;
         } else {
             localStorage.removeItem('novena_roomCode');
         }
@@ -119,7 +115,6 @@ export function NovenaProvider({ children }) {
         if (role) {
             localStorage.setItem('novena_role', role);
             params.role = role;
-            hasChanges = true;
         } else {
             localStorage.removeItem('novena_role');
         }
@@ -135,7 +130,6 @@ export function NovenaProvider({ children }) {
         if (familyName) {
             localStorage.setItem('novena_familyName', familyName);
             params.familyName = familyName;
-            hasChanges = true;
         } else {
             localStorage.removeItem('novena_familyName');
         }
@@ -143,7 +137,6 @@ export function NovenaProvider({ children }) {
         if (customImage) {
             localStorage.setItem('novena_image', customImage);
             params.image = customImage;
-            hasChanges = true;
         } else {
             localStorage.removeItem('novena_image');
         }
@@ -160,12 +153,16 @@ export function NovenaProvider({ children }) {
         const urlFamily = searchParams.get('familyName');
         const urlImage = searchParams.get('image');
 
+        // The link is an outside source for the personalization that is also saved and edited here, so it is
+        // copied into state when it changes rather than derived on every render.
+        /* eslint-disable react-hooks/set-state-in-effect */
         if (urlFamily && urlFamily !== familyName) {
             setFamilyName(urlFamily);
         }
         if (urlImage && urlImage !== customImage) {
             setCustomImage(urlImage);
         }
+        /* eslint-enable react-hooks/set-state-in-effect */
     }, [searchParams]);
 
     // Track last synced view to allow local navigation freedom
@@ -191,7 +188,6 @@ export function NovenaProvider({ children }) {
                         // Navigate if we aren't already there
                         if (targetPath !== currentPath) {
                             console.log(`[Guest] Host moved to ${targetHostView}, syncing...`);
-                            setIsSyncing(true);
 
                             // Preserve my role/room params
                             const myParams = new URLSearchParams(window.location.search);
