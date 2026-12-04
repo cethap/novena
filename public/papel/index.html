@@ -11,6 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Nunito:wght@400..800&display=swap">
 <link rel="stylesheet" href="./player.css">
+<!-- "papercraft/" is this folder: lib/ holds the papercraft kit, harness.js is the skill's 3D harness, unchanged.
+     The import map stays ABOVE every modulepreload: a preloaded module that is already in the browser's cache is
+     resolved at once, and if the map is not there yet its `import ... from 'three'` cannot be resolved and the stage
+     never starts. -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
 <!-- the module graph is deep (main -> harness -> kit -> three): fetch its big files at once, not one after another -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
@@ -18,8 +23,6 @@
 <link rel="modulepreload" href="./harness.js">
 <link rel="modulepreload" href="./lib/paperkit-3d.js">
 <link rel="modulepreload" href="./lib/paperkit-2d.js">
-<!-- "papercraft/" is this folder: lib/ holds the papercraft kit, harness.js is the skill's 3D harness, unchanged -->
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./" } }</script>
 </head>
 <body>
 <!-- One song (?v=<id>, a file in songs/) sung in the paper Bethlehem: the audio's own time drives the story, the lens
