@@ -4,12 +4,19 @@
 // finds it as window.__papelAudio and starts the song by itself once the scene is ready.
 let audio = null;
 
-/** Call inside a tap handler. Leaves the song loaded, silent and at its start, ready to be played without a tap. */
+/**
+ * Call inside a tap handler. Leaves the song loading, paused and at its start, ready to be played without a tap.
+ * Everything happens inside the tap, with nothing left for later: a play() answered by a pause() in the same breath
+ * is enough for the browser to remember the tap. (Waiting for a muted play() to begin before pausing it could land
+ * at the very moment the stage starts the song, and an iPhone was left sounding while it reported a paused song.)
+ */
 export function primeSong(id) {
     audio ??= new Audio();
-    Object.assign(audio, { preload: 'auto', muted: true, src: `/papel/audio/${id}.mp3` });
-    const rest = () => { audio.pause(); audio.currentTime = 0; audio.muted = false; };
-    window.__papelAudio = { id, audio, ready: audio.play().then(rest, rest) };
+    Object.assign(audio, { preload: 'auto', muted: false, src: `/papel/audio/${id}.mp3` });
+    const woken = audio.play();
+    audio.pause();
+    woken?.catch(() => {});       // the pause() above cancels this play(): that is the plan, not a failure
+    window.__papelAudio = { id, audio, ready: Promise.resolve() };
 }
 
 /** Stops the sound when the player closes: the stage's frame is gone and this element outlives it. */
